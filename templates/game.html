@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNOO — Игра</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="game-body">
+
+    <div class="room-panel">
+        Комната: <span id="roomCodeText">----</span>
+    </div>
+
+    <main class="table">
+
+        <div id="playersLayer">
+            <!-- Другие игроки появятся через JS -->
+        </div>
+
+        <section class="center-zone">
+            <button id="drawDeck" class="deck-card"></button>
+            <div id="discardPile" class="discard-card"></div>
+        </section>
+
+        <section class="my-area">
+            <div class="player-name me-name" id="myNickname">Ты</div>
+
+            <div class="my-hand-zone">
+                <div class="cartoon-hand my-left-hand"></div>
+
+                <div id="myCards" class="my-cards">
+                    <!-- Карты появятся через JS -->
+                </div>
+
+                <div class="cartoon-hand my-right-hand"></div>
+            </div>
+
+            <button id="unooButton" class="unoo-button">UNOO!</button>
+        </section>
+
+    </main>
+
+    <div class="vignette"></div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="winModal" class="win-modal hidden">
+        <div class="win-card">
+            <div class="win-title">🏆 Победа!</div>
+            <div id="winText" class="win-text">Игрок победил!</div>
+            <button id="backToMenuBtn" class="win-button">В меню</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

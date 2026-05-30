@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNOO — Вход</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="menu-body">
+
+    <div class="menu-card">
+        <h1>UNOO</h1>
+        <p>Онлайн карточный стол</p>
+
+        <input id="nicknameInput" type="text" placeholder="Твой ник" maxlength="16">
+
+        <button id="createRoomBtn">Создать комнату</button>
+
+        <div class="divider">или</div>
+
+        <input id="roomCodeInput" type="text" placeholder="Код комнаты" maxlength="4">
+        <button id="joinRoomBtn">Войти в комнату</button>
+
+        <div id="menuMessage"></div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+</body>
+</html>
